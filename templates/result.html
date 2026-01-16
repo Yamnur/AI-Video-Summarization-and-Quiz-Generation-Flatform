@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+  <h2>Results</h2>
+  <p><strong>Job ID:</strong> {{ job_id }}</p>
+  <p><strong>YouTube:</strong> <a href="{{ youtube_url }}" target="_blank">{{ youtube_url }}</a></p>
+
+  <h3>Summary</h3>
+  <p>{{ summary }}</p>
+
+  <h3>Bullet Points</h3>
+  <ul>
+    {% for bp in bullet_points %}
+    <li>{{ bp }}</li>
+    {% endfor %}
+  </ul>
+
+  <h3>Quiz — MCQs</h3>
+  <ol>
+    {% for q in quiz.mcq %}
+      <li>
+        <p>{{ q.question }}</p>
+        <ul>
+          {% for opt in q.options %}
+          <li>{{ opt }}</li>
+          {% endfor %}
+        </ul>
+        <p class="answer">Answer: {{ q.answer }}</p>
+      </li>
+    {% endfor %}
+  </ol>
+
+  <h3>Quiz — Fill in the Blanks</h3>
+  <ol>
+    {% for q in quiz.fill_in_the_blanks %}
+      <li>
+        <p>{{ q.question }}</p>
+        <p class="answer">Answer: {{ q.answer }}</p>
+      </li>
+    {% endfor %}
+  </ol>
+
+  <h3>Quiz — True / False</h3>
+  <ol>
+    {% for q in quiz.true_false %}
+      <li>
+        <p>{{ q.statement }}</p>
+        <p class="answer">Answer: {{ q.answer }}</p>
+      </li>
+    {% endfor %}
+  </ol>
+
+  <div class="downloads">
+    <a class="btn" href="{{ url_for('download', filename=json_path) }}">Download JSON</a>
+    <a class="btn" href="{{ url_for('download', filename=txt_path) }}">Download Notes (TXT)</a>
+  </div>
+
+  <a class="btn outline" href="{{ url_for('index') }}">Process Another</a>
+</section>
+{% endblock %}

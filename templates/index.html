@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+  <h2>Process a YouTube Lecture</h2>
+  <form action="{{ url_for('process') }}" method="post">
+    <label for="youtube_url">YouTube Link</label>
+    <input type="url" id="youtube_url" name="youtube_url" placeholder="https://www.youtube.com/watch?v=..." required>
+    <button type="submit">Generate Notes & Quiz</button>
+  </form>
+  {% if error %}
+  <div class="error">{{ error }}</div>
+  {% endif %}
+  <div class="tips">
+    <h3>Tips</h3>
+    <ul>
+      <li>Public videos work best. Long videos will take longer to process.</li>
+    </ul>
+  </div>
+</section>
+{% endblock %}
